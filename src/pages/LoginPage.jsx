@@ -94,7 +94,8 @@ const LoginPage = () => {
               placeholder=" "
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              style={{ paddingRight: '40px' }}
+              autoComplete="current-password"
+              style={{ paddingRight: '40px', WebkitAppearance: 'none', MozAppearance: 'none' }}
             />
             <label htmlFor="login-password" className="floating-label">
               Password

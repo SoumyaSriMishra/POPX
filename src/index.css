@@ -13,11 +13,11 @@
 }
 
 [data-theme='dark'] {
-  --text-dark: #F7F8F9;
-  --text-muted: #A0A0A0;
-  --bg-light: #121212;
+  --text-dark: #FFFFFF;
+  --text-muted: #D1D1D1; /* Lighter grey for better visibility in dark mode */
+  --bg-light: #2A2A2A; /* Dark grey instead of pitch black */
   --bg-white: #1E1E1E;
-  --border-color: #333333;
+  --border-color: #444444;
 }
 
 * {
@@ -28,7 +28,7 @@
 }
 
 body {
-  background-color: var(--bg-light);
+  background-color: #F7F8F9; /* Always light */
   color: var(--text-dark);
   min-height: 100vh;
   display: flex;
@@ -61,7 +61,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: var(--bg-light);
+  background-color: transparent;
 }
 
 .inner-shell {
@@ -180,11 +180,21 @@ body {
 
 /* Error feedback styling */
 .error-text {
-  font-weight: 400;
-  font-size: 13px;
   color: var(--error-color);
-  margin-top: -8px;
-  margin-bottom: 16px;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* Hide native browser password reveal icons (Edge/Chrome) */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+input::-webkit-clear-button,
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button,
+input::-webkit-credentials-auto-fill-button {
+  display: none;
 }
 
 /* Button styles */

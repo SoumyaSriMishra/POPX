@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { Toaster } from 'react-hot-toast';
@@ -24,6 +24,13 @@ const AnimatedRoutes = () => {
 };
 
 function App() {
+  useEffect(() => {
+    const theme = localStorage.getItem('theme');
+    if (theme === 'dark') {
+      document.body.setAttribute('data-theme', 'dark');
+    }
+  }, []);
+
   return (
     <BrowserRouter>
       <Toaster 
