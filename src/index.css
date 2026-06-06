@@ -1,0 +1,335 @@
+:root {
+  --primary-color: #6C25FF;
+  --primary-hover: #581ed6;
+  --primary-light: rgba(108, 37, 255, 0.3); /* #6C25FF4D */
+  --text-dark: #1D2226;
+  --text-muted: #919191;
+  --bg-light: #F7F8F9;
+  --bg-white: #FFFFFF;
+  --border-color: #CBCBCB;
+  --error-color: #DD4A3D;
+  
+  --font-family: 'Rubik', sans-serif;
+}
+
+[data-theme='dark'] {
+  --text-dark: #F7F8F9;
+  --text-muted: #A0A0A0;
+  --bg-light: #121212;
+  --bg-white: #1E1E1E;
+  --border-color: #333333;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+}
+
+body {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Base scrollbar styles for webkit */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Layout shells */
+.outer-shell {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-light);
+}
+
+.inner-shell {
+  width: 375px;
+  height: 812px;
+  background-color: var(--bg-light);
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+  border-radius: 24px; /* Slightly rounded edges for a premium device feel */
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Page container */
+.page-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.scrollable-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 40px 24px 24px 24px;
+}
+
+/* Typography styles */
+.heading-large {
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 36px;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+
+.subtext-regular {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--text-dark);
+  opacity: 0.6; /* to match visual hierarchy and lorem ipsum feel */
+}
+
+/* Forms & Floating Inputs */
+.input-group {
+  position: relative;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.input-group.margin-large {
+  margin-bottom: 32px;
+}
+
+.floating-input {
+  width: 100%;
+  height: 52px;
+  padding: 16px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-light);
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--text-dark);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.floating-input:focus {
+  border-color: var(--primary-color);
+  background-color: var(--bg-light);
+}
+
+.floating-input::placeholder {
+  color: transparent;
+}
+
+.floating-label {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--text-muted);
+  pointer-events: none;
+  background-color: transparent;
+  padding: 0;
+  transition: transform 0.2s ease, top 0.2s ease, font-size 0.2s ease, color 0.2s ease, background-color 0.2s ease, padding 0.2s ease;
+}
+
+/* Active floating label style: when input is focused or has content */
+.floating-input:focus ~ .floating-label,
+.floating-input:not(:placeholder-shown) ~ .floating-label {
+  top: 0;
+  transform: translateY(-50%);
+  font-size: 13px;
+  color: var(--primary-color);
+  background-color: var(--bg-light);
+  padding: 0 4px;
+}
+
+.floating-input:not(:focus):not(:placeholder-shown) ~ .floating-label {
+  color: var(--primary-color);
+}
+
+/* Label for required fields */
+.floating-label .required-star {
+  color: var(--error-color);
+  margin-left: 2px;
+}
+
+/* Error feedback styling */
+.error-text {
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--error-color);
+  margin-top: -8px;
+  margin-bottom: 16px;
+}
+
+/* Button styles */
+.btn-primary {
+  width: 100%;
+  height: 50px;
+  border-radius: 8px;
+  background-color: var(--primary-color);
+  color: var(--bg-white);
+  font-weight: 500;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  width: 100%;
+  height: 50px;
+  border-radius: 8px;
+  background-color: var(--primary-light);
+  color: var(--text-dark);
+  font-weight: 500;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.1s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+}
+
+.btn-secondary:hover {
+  opacity: 0.9;
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+.btn-disabled {
+  width: 100%;
+  height: 50px;
+  border-radius: 8px;
+  background-color: var(--border-color);
+  color: var(--bg-white);
+  font-weight: 500;
+  font-size: 16px;
+  border: none;
+  cursor: not-allowed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Custom Radio Buttons */
+.radio-section {
+  margin-bottom: 32px;
+  text-align: left;
+}
+
+.radio-label-main {
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.radio-group {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--text-dark);
+  position: relative;
+  padding-left: 28px;
+  user-select: none;
+}
+
+/* Hide default radio */
+.radio-option input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+/* Custom checkmark circle */
+.radio-checkmark {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  height: 20px;
+  width: 20px;
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  transition: border-color 0.2s ease;
+}
+
+.radio-option:hover input ~ .radio-checkmark {
+  border-color: var(--primary-color);
+}
+
+.radio-option input:checked ~ .radio-checkmark {
+  border-color: var(--primary-color);
+}
+
+/* Inner indicator */
+.radio-checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary-color);
+}
+
+.radio-option input:checked ~ .radio-checkmark:after {
+  display: block;
+}
