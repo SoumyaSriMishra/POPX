@@ -5,6 +5,7 @@ PopX is a modern, responsive React-based mobile web application focusing on user
 ## ✨ Features
 
 * **Authentication Flow**: Complete Login and Registration pages with robust client-side validation.
+* **Strict Gmail Validation**: Ensures all registered and logged-in accounts exclusively use `@gmail.com` addresses.
 * **Password Strength Checker**: Real-time visual feedback for password requirements during account creation.
 * **Show/Hide Password**: Convenient toggle functionality for password fields.
 * **Interactive Profile Page**: A dynamic account settings page displaying user details.

@@ -85,7 +85,7 @@ const ProfilePage = () => {
   const handleLogout = () => {
     sessionStorage.removeItem('popx_user');
     toast.success('Logged out successfully!');
-    navigate('/login');
+    navigate('/', { replace: true });
   };
 
   const rawBio = "Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr, Sed Diam Nonumy Eirmod Tempor Invidunt Ut Labore Et Dolore Magna Aliquyam Erat, Sed Diam";

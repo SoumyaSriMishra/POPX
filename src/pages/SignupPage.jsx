@@ -57,10 +57,10 @@ const SignupPage = () => {
       return;
     }
 
-    // Basic email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    // Email must be a valid Gmail address
+    const emailRegex = /^[^\s@]+@gmail\.com$/i;
     if (!emailRegex.test(email)) {
-      toast.error('Please enter a valid email address.');
+      toast.error('Please enter a valid Gmail address (e.g. name@gmail.com).');
       return;
     }
 
